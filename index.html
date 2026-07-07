@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DevOps — A Complete Industry-Level Overview</title>
+<meta name="description" content="DevOps engineering playbook: culture, CI/CD, IaC, containers, Kubernetes, monitoring, DevSecOps, careers and best practices." />
+<style>
+  :root {
+    --bg: #0a0e1a; --bg-soft: #101528; --card: #141b33; --border: #232c4d;
+    --text: #e6eaf5; --muted: #94a0c2;
+    --accent: #5b8cff; --accent2: #8b5cf6; --accent3: #22d3ee; --green: #34d399;
+    --radius: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; }
+  ::selection { background: rgba(91,140,255,.35); }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; backdrop-filter: blur(14px); background: rgba(10,14,26,.55); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: .5px; background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  @media (max-width: 820px) { .nav-links { display: none; } }
+  header { position: relative; padding: 160px 24px 110px; text-align: center;
+    background: radial-gradient(ellipse 60% 50% at 20% 0%, rgba(91,140,255,.18), transparent),
+      radial-gradient(ellipse 50% 40% at 80% 10%, rgba(139,92,246,.16), transparent),
+      radial-gradient(ellipse 40% 40% at 50% 100%, rgba(34,211,238,.08), transparent); }
+  .badge { display: inline-block; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--accent3); font-size: .8rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 24px; }
+  h1 { font-size: clamp(2.2rem, 5.5vw, 4rem); font-weight: 800; line-height: 1.15; max-width: 900px; margin: 0 auto 20px; }
+  .grad { background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .subtitle { color: var(--muted); font-size: 1.15rem; max-width: 680px; margin: 0 auto 36px; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { padding: 13px 28px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .95rem; transition: transform .2s, box-shadow .2s; }
+  .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 8px 30px rgba(91,140,255,.35); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(91,140,255,.5); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--bg-soft); }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .hero-stats { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; margin-top: 60px; }
+  .stat { text-align: center; }
+  .stat .num { font-size: 2rem; font-weight: 800; background: linear-gradient(90deg, var(--accent), var(--accent3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat .lbl { color: var(--muted); font-size: .85rem; }
+  section { max-width: 1160px; margin: 0 auto; padding: 80px 24px; }
+  .section-tag { color: var(--accent3); font-size: .8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; margin-bottom: 14px; }
+  .lead { color: var(--muted); max-width: 720px; margin-bottom: 44px; }
+  .grid { display: grid; gap: 20px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: rgba(20,27,51,.68); backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; transition: transform .25s, border-color .25s; }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .card .icon { font-size: 1.7rem; margin-bottom: 12px; display: block; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .9rem; }
+  .card code { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 6px; padding: 1px 7px; font-size: .82rem; color: var(--accent3); }
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .compare .card h3 { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; margin-bottom: 16px; }
+  .flow { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 18px; }
+  .flow .step { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; font-size: .85rem; font-family: "SF Mono", Consolas, monospace; }
+  .flow .arrow { color: var(--muted); padding-left: 18px; font-size: .8rem; }
+  ul.plain { list-style: none; }
+  ul.plain li { color: var(--muted); font-size: .9rem; padding: 4px 0 4px 24px; position: relative; }
+  ul.plain li::before { position: absolute; left: 0; }
+  ul.bad li::before { content: "✕"; color: #f87171; }
+  ul.good li::before { content: "✓"; color: var(--green); }
+  .lifecycle { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .stage { position: relative; overflow: hidden; }
+  .stage .num-badge { position: absolute; top: 18px; right: 20px; font-size: 2.4rem; font-weight: 800; color: rgba(91,140,255,.14); }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .chip { background: rgba(91,140,255,.12); border: 1px solid rgba(91,140,255,.3); color: #a8c1ff; font-size: .75rem; padding: 3px 10px; border-radius: 999px; font-weight: 500; }
+  .pipeline { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; background: rgba(20,27,51,.6); backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: var(--radius); padding: 34px 24px; }
+  .pipe-node { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; font-size: .85rem; font-weight: 600; white-space: nowrap; transition: border-color .2s, transform .2s; }
+  .pipe-node:hover { border-color: var(--accent3); transform: scale(1.05); }
+  .pipe-arrow { color: var(--accent); font-weight: 700; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+  table { width: 100%; border-collapse: collapse; background: rgba(20,27,51,.75); min-width: 560px; }
+  th, td { padding: 14px 20px; text-align: left; font-size: .9rem; }
+  th { background: var(--bg-soft); color: var(--accent3); text-transform: uppercase; font-size: .75rem; letter-spacing: 1.5px; }
+  tr { border-bottom: 1px solid var(--border); }
+  tr:last-child { border-bottom: none; }
+  td:first-child { font-weight: 600; }
+  td:last-child { color: var(--muted); }
+  tr:hover td { background: rgba(91,140,255,.05); }
+  .timeline { position: relative; padding-left: 34px; max-width: 760px; }
+  .timeline::before { content: ""; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--accent), var(--accent2), var(--accent3)); }
+  .t-item { position: relative; padding-bottom: 22px; }
+  .t-item::before { content: ""; position: absolute; left: -30px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  .t-item strong { display: block; font-size: .98rem; }
+  .t-item span { color: var(--muted); font-size: .88rem; }
+  .roles { display: flex; flex-wrap: wrap; gap: 12px; }
+  .role-chip { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 10px 22px; font-size: .9rem; font-weight: 500; transition: all .2s; }
+  .role-chip:hover { border-color: var(--accent2); color: #c4b5fd; transform: translateY(-2px); }
+  .quote { background: linear-gradient(135deg, rgba(91,140,255,.18), rgba(139,92,246,.18)); backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px 40px; text-align: center; max-width: 860px; margin: 0 auto; }
+  .quote p { font-size: clamp(1.1rem, 2.4vw, 1.5rem); font-weight: 600; line-height: 1.5; }
+  footer { border-top: 1px solid var(--border); padding: 34px 24px; text-align: center; color: var(--muted); font-size: .85rem; }
+
+  /* ---------- 3D GALAXY BACKGROUND ---------- */
+  #galaxy-canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: -2; display: block;
+  }
+  body { background: transparent; }
+  #bg-base {
+    position: fixed; inset: 0; z-index: -3;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, #131a33 0%, #0a0e1a 55%, #05060d 100%);
+  }
+  /* let the hero show the galaxy; keep content readable */
+  header { background:
+      radial-gradient(ellipse 55% 45% at 50% 40%, rgba(10,14,26,.55), transparent 70%); }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div id="bg-base"></div>
+<canvas id="galaxy-canvas"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">⚡ DevOpsHub</div>
+    <div class="nav-links">
+      <a href="#what">What is DevOps</a>
+      <a href="#principles">Principles</a>
+      <a href="#lifecycle">Lifecycle</a>
+      <a href="#toolchain">Toolchain</a>
+      <a href="#example">Real World</a>
+      <a href="#careers">Careers</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <span class="badge">Industry-Level Engineering Playbook</span>
+  <h1>DevOps is a <span class="grad">culture enabled by automation</span> — not just tools.</h1>
+  <p class="subtitle">A complete overview of DevOps: collaboration, CI/CD, Infrastructure as Code, containers, Kubernetes, monitoring, and DevSecOps — how modern teams ship software fast and reliably.</p>
+  <p style="color:var(--muted); font-size:1rem; margin:-18px auto 30px;">Created by <span class="grad" style="font-weight:700;">Gaurav Thakur</span> · DevOps Engineer</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#lifecycle">Explore the Lifecycle</a>
+    <a class="btn btn-ghost" href="#toolchain">View the Toolchain</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">10</div><div class="lbl">Lifecycle Stages</div></div>
+    <div class="stat"><div class="num">40+</div><div class="lbl">Industry Tools</div></div>
+    <div class="stat"><div class="num">∞</div><div class="lbl">Continuous Loop</div></div>
+    <div class="stat"><div class="num">4</div><div class="lbl">DORA Metrics</div></div>
+  </div>
+</header>
+
+<section id="what">
+  <div class="reveal">
+    <div class="section-tag">Foundations</div>
+    <h2>What is DevOps?</h2>
+    <p class="lead">DevOps combines <strong>Development (Dev)</strong> and <strong>Operations (Ops)</strong>. It is a culture, methodology, and set of practices that lets development and IT operations collaborate across the entire software lifecycle.</p>
+  </div>
+  <div class="grid grid-3 reveal">
+    <div class="card"><span class="icon">🚀</span><h3>Deliver Faster</h3><p>Ship software multiple times a day instead of every 6 months — like Netflix, Amazon, Google, and Spotify.</p></div>
+    <div class="card"><span class="icon">✅</span><h3>Improve Quality</h3><p>Automated testing and validation on every commit raises software quality and reduces deployment failures.</p></div>
+    <div class="card"><span class="icon">🛡️</span><h3>Increase Reliability</h3><p>Continuous monitoring, self-healing infrastructure, and fast recovery keep systems dependable.</p></div>
+    <div class="card"><span class="icon">🤖</span><h3>Automate Everything</h3><p>Repetitive tasks — builds, tests, deployments, infrastructure — are automated end to end.</p></div>
+    <div class="card"><span class="icon">📊</span><h3>Monitor Continuously</h3><p>Applications are observed continuously: CPU, memory, logs, errors, and security events.</p></div>
+    <div class="card"><span class="icon">🤝</span><h3>Collaborate</h3><p>Developers, QA, DevOps, security, and operations work together — no silos, shared ownership.</p></div>
+  </div>
+</section>
+
+<section id="why" style="padding-top:0">
+  <div class="reveal">
+    <div class="section-tag">The Shift</div>
+    <h2>Traditional vs DevOps Model</h2>
+    <p class="lead">Modern businesses release software continuously. Without DevOps, releases are slow, manual, and error-prone.</p>
+  </div>
+  <div class="compare reveal">
+    <div class="card">
+      <h3>🐢 Traditional Model</h3>
+      <div class="flow">
+        <span class="step">Development Team</span><span class="arrow">↓</span>
+        <span class="step">Testing Team</span><span class="arrow">↓</span>
+        <span class="step">Operations Team</span><span class="arrow">↓</span>
+        <span class="step">Production</span>
+      </div>
+      <ul class="plain bad">
+        <li>Slow releases</li>
+        <li>Manual deployments</li>
+        <li>Poor communication</li>
+        <li>Frequent production issues</li>
+        <li>Long downtime, slow feedback</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>⚡ DevOps Model</h3>
+      <div class="flow">
+        <span class="step">Developers · QA · DevOps</span><span class="arrow">↕ continuous collaboration</span>
+        <span class="step">Security · Operations</span><span class="arrow">↕ continuous collaboration</span>
+        <span class="step">Customers</span>
+      </div>
+      <ul class="plain good">
+        <li>Automated deployment</li>
+        <li>Faster delivery</li>
+        <li>Better reliability</li>
+        <li>Continuous improvement</li>
+        <li>Multiple releases per day</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="principles" style="padding-top:0">
+  <div class="reveal">
+    <div class="section-tag">Core Principles</div>
+    <h2>The Pillars of DevOps</h2>
+  </div>
+  <div class="grid grid-3 reveal">
+    <div class="card"><span class="icon">🧭</span><h3>Culture</h3><p>Teams collaborate instead of working in silos. Shared responsibility from code to production.</p></div>
+    <div class="card"><span class="icon">⚙️</span><h3>Automation</h3><p>Everything possible is automated: testing, deployment, infrastructure, monitoring, security scanning.</p></div>
+    <div class="card"><span class="icon">🔀</span><h3>Continuous Integration</h3><p>Developers merge code frequently. Every commit automatically builds, tests, and validates.</p></div>
+    <div class="card"><span class="icon">📦</span><h3>Continuous Delivery</h3><p>Software is always in a deployable state — release is a business decision, not a technical scramble.</p></div>
+    <div class="card"><span class="icon">🚢</span><h3>Continuous Deployment</h3><p>Every successful build is automatically deployed to production with confidence.</p></div>
+    <div class="card"><span class="icon">📡</span><h3>Continuous Monitoring</h3><p>CPU, memory, logs, errors, and security events are watched continuously with alerting.</p></div>
+  </div>
+</section>
+
+<section id="lifecycle" style="padding-top:0">
+  <div class="reveal">
+    <div class="section-tag">The Loop</div>
+    <h2>DevOps Lifecycle — 10 Continuous Stages</h2>
+    <p class="lead">Planning → Coding → Build → Testing → Release → Deployment → Operations → Monitoring → Feedback → Planning again. It never stops.</p>
+  </div>
+  <div class="lifecycle reveal">
+    <div class="card stage"><span class="num-badge">01</span><h3>📋 Planning</h3><p>Requirement gathering, sprint planning, user stories, and backlog creation. A request like "login with Google" becomes a user story.</p>
+      <div class="tools"><span class="chip">Jira</span><span class="chip">Azure Boards</span><span class="chip">Trello</span><span class="chip">Confluence</span></div></div>
+    <div class="card stage"><span class="num-badge">02</span><h3>💻 Coding</h3><p>Developers write application code in feature branches and push through version control.</p>
+      <div class="tools"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">Bitbucket</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">Go</span><span class="chip">Node.js</span></div></div>
+    <div class="card stage"><span class="num-badge">03</span><h3>🔨 Build</h3><p>Source code becomes an executable artifact — a JAR, WAR, or Docker image via <code>mvn package</code>, <code>npm build</code>, or <code>docker build</code>.</p>
+      <div class="tools"><span class="chip">Maven</span><span class="chip">Gradle</span><span class="chip">npm</span><span class="chip">Docker</span></div></div>
+    <div class="card stage"><span class="num-badge">04</span><h3>🔄 Continuous Integration</h3><p>Every commit triggers build, unit tests, static analysis, and security scans automatically.</p>
+      <div class="tools"><span class="chip">Jenkins</span><span class="chip">GitHub Actions</span><span class="chip">GitLab CI/CD</span><span class="chip">Azure DevOps</span><span class="chip">CircleCI</span></div></div>
+    <div class="card stage"><span class="num-badge">05</span><h3>🧪 Testing</h3><p>Unit, integration, functional, regression, performance, and security testing at every level.</p>
+      <div class="tools"><span class="chip">JUnit</span><span class="chip">Selenium</span><span class="chip">TestNG</span><span class="chip">Cypress</span><span class="chip">Postman</span><span class="chip">JMeter</span><span class="chip">OWASP ZAP</span></div></div>
+    <div class="card stage"><span class="num-badge">06</span><h3>🏷️ Release</h3><p>Approved artifacts are versioned and stored in artifact repositories, ready to deploy.</p>
+      <div class="tools"><span class="chip">Nexus</span><span class="chip">JFrog Artifactory</span><span class="chip">Docker Hub</span><span class="chip">Amazon ECR</span></div></div>
+    <div class="card stage"><span class="num-badge">07</span><h3>🚀 Deployment</h3><p>Blue-green, rolling, canary, or recreate strategies deploy to cloud platforms safely.</p>
+      <div class="tools"><span class="chip">Kubernetes</span><span class="chip">Helm</span><span class="chip">ArgoCD</span><span class="chip">FluxCD</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">GCP</span></div></div>
+    <div class="card stage"><span class="num-badge">08</span><h3>🛠️ Operations</h3><p>Scaling, backup, security, disaster recovery, and patch management — with Infrastructure as Code.</p>
+      <div class="tools"><span class="chip">Terraform</span><span class="chip">Ansible</span><span class="chip">CloudFormation</span></div></div>
+    <div class="card stage"><span class="num-badge">09</span><h3>📈 Monitoring</h3><p>Metrics (CPU, memory, latency, errors) and logs collected continuously; alerts via Slack, email, Teams, PagerDuty.</p>
+      <div class="tools"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">ELK Stack</span><span class="chip">Loki</span><span class="chip">Datadog</span><span class="chip">Splunk</span><span class="chip">New Relic</span></div></div>
+    <div class="card stage"><span class="num-badge">10</span><h3>🔁 Feedback</h3><p>Customer feedback returns to planning. Continuous improvement begins again — the loop closes.</p>
+      <div class="tools"><span class="chip">Jira</span><span class="chip">Dashboards</span><span class="chip">User Analytics</span></div></div>
+  </div>
+</section>
+
+<section id="pipeline" style="padding-top:0">
+  <div class="reveal">
+    <div class="section-tag">End to End</div>
+    <h2>Complete CI/CD Pipeline</h2>
+    <p class="lead">From a developer's push to production monitoring — fully automated, completing in minutes.</p>
+  </div>
+  <div class="pipeline reveal">
+    <span class="pipe-node">👨‍💻 Developer Push</span><span class="pipe-arrow">→</span>
+    <span class="pipe-node">GitHub</span><span class="pipe-arrow">→</span>
+    <span class="pipe-node">Jenkins</span><span class="pipe-arrow">→</span>
+    <span class="pipe-node">Build</span><span class="pipe-arrow">→</span>
+    <span class="pipe-node">JUnit Tests</span><span class="pipe-arrow">→</span>
+    <span class="pipe-node">SonarQube</span><span class="pipe-arrow">→</span>
+    <span class="pipe-node">🐳 Docker Build</span><span class="pipe-arrow">→</span>
+    <span class="pipe-node">Docker Hub</span><span class="pipe-arrow">→</span>
+    <span class="pipe-node">☸️ Kubernetes</span><span class="pipe-arrow">→</span>
+    <span class="pipe-node">🌐 Production</span><span class="pipe-arrow">→</span>
+    <span class="pipe-node">Prometheus</span><span class="pipe-arrow">→</span>
+    <span class="pipe-node">📊 Grafana</span>
+  </div>
+  <div class="grid grid-3" style="margin-top:24px">
+    <div class="card reveal"><span class="icon">🏗️</span><h3>Infrastructure as Code</h3><p>Instead of manually creating EC2, VPC, S3, and IAM — run <code>terraform apply</code> and the entire infrastructure is created automatically. Repeatable, version-controlled, automated. Configuration management (Ansible, Puppet, Chef) can install Nginx on 100 servers simultaneously.</p></div>
+    <div class="card reveal"><span class="icon">🐳</span><h3>Containers &amp; Orchestration</h3><p>Docker packages the app with its dependencies — portable, lightweight, fast. Kubernetes orchestrates thousands of containers: scaling, self-healing, load balancing, auto-rollback.</p></div>
+    <div class="card reveal"><span class="icon">🔐</span><h3>DevSecOps</h3><p>Security is integrated throughout — during coding, build, testing, and deployment — with SonarQube, Trivy, Snyk, OWASP ZAP, and Checkov. Shift security left.</p></div>
+  </div>
+</section>
+
+<section id="toolchain" style="padding-top:0">
+  <div class="reveal">
+    <div class="section-tag">Ecosystem</div>
+    <h2>Popular DevOps Toolchain</h2>
+    <p class="lead">The industry-standard tools mapped to each lifecycle stage.</p>
+  </div>
+  <div class="table-wrap reveal">
+    <table>
+      <thead><tr><th>Lifecycle Stage</th><th>Tools</th></tr></thead>
+      <tbody>
+        <tr><td>Planning</td><td>Jira, Azure Boards, Trello</td></tr>
+        <tr><td>Version Control</td><td>Git, GitHub, GitLab, Bitbucket</td></tr>
+        <tr><td>Build</td><td>Maven, Gradle, npm</td></tr>
+        <tr><td>CI/CD</td><td>Jenkins, GitHub Actions, GitLab CI/CD</td></tr>
+        <tr><td>Testing</td><td>Selenium, JUnit, Cypress, Postman</td></tr>
+        <tr><td>Code Quality</td><td>SonarQube</td></tr>
+        <tr><td>Security</td><td>Trivy, Snyk, OWASP ZAP</td></tr>
+        <tr><td>Artifact Repository</td><td>Nexus, Artifactory, Docker Hub, Amazon ECR</td></tr>
+        <tr><td>Containers</td><td>Docker</td></tr>
+        <tr><td>Orchestration</td><td>Kubernetes, Helm</td></tr>
+        <tr><td>Infrastructure</td><td>Terraform, CloudFormation</td></tr>
+        <tr><td>Configuration</td><td>Ansible, Chef, Puppet</td></tr>
+        <tr><td>Cloud</td><td>AWS, Azure, GCP</td></tr>
+        <tr><td>Monitoring</td><td>Prometheus, Grafana, ELK, Datadog, Splunk</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="example" style="padding-top:0">
+  <div class="reveal">
+    <div class="section-tag">Case Study</div>
+    <h2>Real-World Example: Amazon "One-Click Payment"</h2>
+    <p class="lead">How a feature travels from idea to production in minutes with minimal manual intervention.</p>
+  </div>
+  <div class="timeline reveal">
+    <div class="t-item"><strong>1 · Requirement in Jira</strong><span>Product team creates the "One-Click Payment" requirement.</span></div>
+    <div class="t-item"><strong>2 · Code in Java → GitHub</strong><span>Developers write the feature and push it to GitHub.</span></div>
+    <div class="t-item"><strong>3 · Jenkins builds automatically</strong><span>Push triggers the CI pipeline instantly.</span></div>
+    <div class="t-item"><strong>4 · JUnit + SonarQube</strong><span>Automated tests run; code quality is analyzed.</span></div>
+    <div class="t-item"><strong>5 · Trivy scans the image</strong><span>Docker image is scanned for vulnerabilities.</span></div>
+    <div class="t-item"><strong>6 · Image stored in Amazon ECR</strong><span>The versioned artifact lands in the registry.</span></div>
+    <div class="t-item"><strong>7 · Kubernetes deploys</strong><span>The updated application rolls out safely.</span></div>
+    <div class="t-item"><strong>8 · Prometheus + Grafana</strong><span>Application health is monitored and visualized live.</span></div>
+    <div class="t-item"><strong>9 · Feedback → Planning</strong><span>Customer feedback drives the next improvement cycle.</span></div>
+  </div>
+</section>
+
+<section id="roles" style="padding-top:0">
+  <div class="reveal">
+    <div class="section-tag">The Job</div>
+    <h2>DevOps Engineer — Roles &amp; Responsibilities</h2>
+  </div>
+  <div class="grid grid-2 reveal">
+    <div class="card"><h3>🔧 Build &amp; Automate</h3><ul class="plain good"><li>Design and maintain CI/CD pipelines</li><li>Automate build, test, and deployment</li><li>Implement IaC with Terraform / CloudFormation</li></ul></div>
+    <div class="card"><h3>☁️ Infrastructure &amp; Platform</h3><ul class="plain good"><li>Manage cloud infrastructure (AWS, Azure, GCP)</li><li>Manage Docker containers and Kubernetes clusters</li><li>Optimize costs and resource utilization</li></ul></div>
+    <div class="card"><h3>📡 Reliability &amp; Security</h3><ul class="plain good"><li>Configure monitoring, logging, and alerting</li><li>Improve reliability, scalability, performance</li><li>Integrate DevSecOps into the pipeline</li></ul></div>
+    <div class="card"><h3>🤝 Collaboration</h3><ul class="plain good"><li>Work with developers, QA, security, and ops</li><li>Champion Git-based workflows and reviews</li><li>Drive continuous improvement culture</li></ul></div>
+  </div>
+</section>
+
+<section id="careers" style="padding-top:0">
+  <div class="reveal">
+    <div class="section-tag">Opportunities</div>
+    <h2>DevOps Career Paths</h2>
+    <p class="lead">DevOps skills open doors to a wide range of high-demand roles.</p>
+  </div>
+  <div class="roles reveal">
+    <span class="role-chip">DevOps Engineer</span>
+    <span class="role-chip">Site Reliability Engineer (SRE)</span>
+    <span class="role-chip">Cloud Engineer</span>
+    <span class="role-chip">Platform Engineer</span>
+    <span class="role-chip">Build &amp; Release Engineer</span>
+    <span class="role-chip">CI/CD Engineer</span>
+    <span class="role-chip">Infrastructure Engineer</span>
+    <span class="role-chip">Kubernetes Engineer</span>
+    <span class="role-chip">Cloud DevOps Architect</span>
+    <span class="role-chip">DevSecOps Engineer</span>
+    <span class="role-chip">Automation Engineer</span>
+    <span class="role-chip">Solutions Architect (Cloud)</span>
+  </div>
+</section>
+
+<section id="practices" style="padding-top:0">
+  <div class="grid grid-3">
+    <div class="card reveal">
+      <span class="icon">🏆</span><h3>Best Practices</h3>
+      <ul class="plain good">
+        <li>Git workflows &amp; code reviews</li>
+        <li>Automate everything possible</li>
+        <li>IaC for repeatable environments</li>
+        <li>Automated multi-level testing</li>
+        <li>Shift security left (DevSecOps)</li>
+        <li>Immutable infrastructure &amp; containers</li>
+        <li>Secure secret management</li>
+        <li>Design for HA &amp; disaster recovery</li>
+        <li>Measure with DORA metrics</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <span class="icon">⚠️</span><h3>Adoption Challenges</h3>
+      <ul class="plain bad">
+        <li>Cultural resistance to change</li>
+        <li>Legacy systems hard to automate</li>
+        <li>Tool integration complexity</li>
+        <li>Skill gaps across teams</li>
+        <li>Security &amp; compliance requirements</li>
+        <li>Multi-cloud / hybrid complexity</li>
+        <li>Kubernetes operational complexity</li>
+        <li>Balancing speed with governance</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <span class="icon">💎</span><h3>Benefits</h3>
+      <ul class="plain good">
+        <li>Faster software delivery</li>
+        <li>Higher deployment frequency</li>
+        <li>Improved team collaboration</li>
+        <li>Better quality via automation</li>
+        <li>Reduced downtime, faster recovery</li>
+        <li>Consistent, repeatable deployments</li>
+        <li>Scalability &amp; reliability</li>
+        <li>Enhanced security (DevSecOps)</li>
+        <li>Better customer satisfaction</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="conclusion" style="padding-top:0">
+  <div class="quote reveal">
+    <p>"DevOps is a <span class="grad">culture enabled by automation</span> — not just Jenkins, Docker, or Kubernetes."</p>
+    <p style="font-size:.95rem; color:var(--muted); font-weight:400; margin-top:18px">Organizations that adopt DevOps effectively innovate faster, improve operational resilience, reduce deployment risk, and respond quickly to changing business needs.</p>
+  </div>
+</section>
+
+<footer>
+  ⚡ DevOpsHub — A Complete Industry-Level Overview<br/>
+  Created by <strong style="color:var(--text);">Gaurav Thakur</strong> · DevOps Engineer
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  if (!window.THREE) return;
+  const canvas = document.getElementById('galaxy-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x05060d, 0.0016);
+
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 3000);
+  camera.position.set(0, 130, 320);
+  camera.lookAt(0, 0, 0);
+
+  // ---- Spiral galaxy (Milky Way) ----
+  const COUNT = 22000;
+  const ARMS = 4;
+  const RADIUS = 340;
+  const SPIN = 1.15;
+  const RAND = 0.55;
+  const RANDPOW = 2.6;
+
+  const positions = new Float32Array(COUNT * 3);
+  const colors = new Float32Array(COUNT * 3);
+
+  const cInside = new THREE.Color(0xffd9a0); // warm core
+  const cMid    = new THREE.Color(0x9b6bff); // purple mid
+  const cOutside = new THREE.Color(0x3a7bff); // blue arms
+
+  for (let i = 0; i < COUNT; i++) {
+    const i3 = i * 3;
+    const r = Math.pow(Math.random(), 0.65) * RADIUS;
+    const armAngle = ((i % ARMS) / ARMS) * Math.PI * 2;
+    const spinAngle = r * (SPIN / 100);
+
+    const rx = Math.pow(Math.random(), RANDPOW) * (Math.random() < 0.5 ? 1 : -1) * RAND * r;
+    const ry = Math.pow(Math.random(), RANDPOW) * (Math.random() < 0.5 ? 1 : -1) * RAND * r * 0.35;
+    const rz = Math.pow(Math.random(), RANDPOW) * (Math.random() < 0.5 ? 1 : -1) * RAND * r;
+
+    const a = armAngle + spinAngle;
+    positions[i3]     = Math.cos(a) * r + rx;
+    positions[i3 + 1] = ry * 0.6;                 // thin disk
+    positions[i3 + 2] = Math.sin(a) * r + rz;
+
+    const mixed = cInside.clone();
+    const t = r / RADIUS;
+    if (t < 0.5) mixed.lerp(cMid, t / 0.5);
+    else { mixed.copy(cMid); mixed.lerp(cOutside, (t - 0.5) / 0.5); }
+    // brighten core
+    const bright = 1 - t * 0.55;
+    colors[i3]     = mixed.r * (0.7 + bright * 0.5);
+    colors[i3 + 1] = mixed.g * (0.7 + bright * 0.5);
+    colors[i3 + 2] = mixed.b * (0.7 + bright * 0.5);
+  }
+
+  const galGeo = new THREE.BufferGeometry();
+  galGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  galGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  const galMat = new THREE.PointsMaterial({
+    size: 2.2, sizeAttenuation: true, depthWrite: false,
+    blending: THREE.AdditiveBlending, vertexColors: true, transparent: true, opacity: 0.9
+  });
+  const galaxy = new THREE.Points(galGeo, galMat);
+  galaxy.rotation.x = 0.32;
+  scene.add(galaxy);
+
+  // ---- Glowing core ----
+  const coreGeo = new THREE.BufferGeometry();
+  const coreN = 1200;
+  const cpos = new Float32Array(coreN * 3);
+  for (let i = 0; i < coreN; i++) {
+    const r = Math.pow(Math.random(), 2) * 34;
+    const th = Math.random() * Math.PI * 2;
+    const ph = Math.acos(2 * Math.random() - 1);
+    cpos[i*3]   = r * Math.sin(ph) * Math.cos(th);
+    cpos[i*3+1] = r * Math.cos(ph) * 0.5;
+    cpos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
+  }
+  coreGeo.setAttribute('position', new THREE.BufferAttribute(cpos, 3));
+  const coreMat = new THREE.PointsMaterial({
+    size: 3.4, color: 0xfff0c8, transparent: true, opacity: 0.9,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const core = new THREE.Points(coreGeo, coreMat);
+  core.rotation.x = 0.32;
+  scene.add(core);
+
+  // ---- Distant starfield ----
+  const starGeo = new THREE.BufferGeometry();
+  const STARS = 3500;
+  const spos = new Float32Array(STARS * 3);
+  for (let i = 0; i < STARS; i++) {
+    const r = 900 + Math.random() * 1400;
+    const th = Math.random() * Math.PI * 2;
+    const ph = Math.acos(2 * Math.random() - 1);
+    spos[i*3]   = r * Math.sin(ph) * Math.cos(th);
+    spos[i*3+1] = r * Math.cos(ph);
+    spos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
+  }
+  starGeo.setAttribute('position', new THREE.BufferAttribute(spos, 3));
+  const starMat = new THREE.PointsMaterial({
+    size: 1.5, color: 0xbcd0ff, transparent: true, opacity: 0.7,
+    blending: THREE.AdditiveBlending, depthWrite: false
+  });
+  const stars = new THREE.Points(starGeo, starMat);
+  scene.add(stars);
+
+  // ---- Interaction: mouse parallax + scroll ----
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  window.addEventListener('mousemove', (e) => {
+    tx = (e.clientX / window.innerWidth - 0.5);
+    ty = (e.clientY / window.innerHeight - 0.5);
+  });
+  let scrollY = 0;
+  window.addEventListener('scroll', () => { scrollY = window.scrollY || 0; }, { passive: true });
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    galaxy.rotation.y = t * 0.045;
+    core.rotation.y   = t * 0.045;
+    stars.rotation.y  = t * 0.008;
+
+    mx += (tx - mx) * 0.04;
+    my += (ty - my) * 0.04;
+
+    // camera drifts with mouse + zooms slightly out on scroll
+    const zoom = 320 + Math.min(scrollY * 0.25, 260);
+    camera.position.x += (mx * 90 - camera.position.x) * 0.05;
+    camera.position.y += ((130 - my * 60) - camera.position.y) * 0.05;
+    camera.position.z += (zoom - camera.position.z) * 0.04;
+    camera.lookAt(0, 0, 0);
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+</script>
+
+</body>
+</html>
